@@ -19,7 +19,9 @@
     "@orbitdb/core": "^4.0.0",
     "blockstore-level": "^4.0.1",
     "helia": "^7.1.16",
-    "libp2p": "^3.5.1"
+    "libp2p": "^3.5.1",
+    "sshpk": "^1.18.0",
+    "sshpk-agent": "^1.8.1"
   },
   "devDependencies": {
     "tsx": "^4.23.15"

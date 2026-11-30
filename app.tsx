@@ -2,6 +2,8 @@ import { createHelia } from 'helia'
 import { createOrbitDB } from '@orbitdb/core'
 import { LevelBlockstore } from 'blockstore-level'
 import { Libp2pOptions } from './config/libp2p';
+import { signMessage } from './living-tree/signMessage';
+import { verifyMessage } from './living-tree/verifyMessage';
 
 console.log("running");
 
@@ -12,12 +14,15 @@ await ipfs.start()
 
 const orbitdb = await createOrbitDB({ ipfs })
 
-const db = await orbitdb.open('my-db')
+const db = await orbitdb.open('living-tree')
 
 console.log('my-db address', db.address)
 
+
 // Add some records to the db.
-await db.add('hello world 1')
+const signedMessage = await signMessage('hello world 1')
+console.log(`Message is authentic? ${verifyMessage(signedMessage)}`)
+await db.add(signedMessage);
 await db.add('hello world 2')
 
 // Print out the above records.
