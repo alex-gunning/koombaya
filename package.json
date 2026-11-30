@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "mise exec -- tsx app.tsx"
+    "start": "mise exec -- tsx app.ts"
   },
   "dependencies": {
     "@chainsafe/libp2p-noise": "^17.0.0",
@@ -18,6 +18,7 @@
     "@libp2p/tcp": "^11.0.32",
     "@orbitdb/core": "^4.0.0",
     "blockstore-level": "^4.0.1",
+    "datastore-level": "^13.0.1",
     "helia": "^7.1.16",
     "libp2p": "^3.5.1",
     "sshpk": "^1.18.0",
