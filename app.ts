@@ -5,6 +5,7 @@ import { LevelDatastore } from 'datastore-level'
 import { Libp2pOptions } from './config/libp2p';
 import { signMessage } from './helpers/signMessage';
 import { verifyMessage } from './helpers/verifyMessage';
+import { enrollUser } from './living-tree/enrollUser';
 
 console.log("running");
 
@@ -23,10 +24,9 @@ console.log('my-db address', db.address)
 
 
 // Add some records to the db.
-const signedMessage = await signMessage('hello world 1')
-console.log(`Message is authentic? ${verifyMessage(signedMessage)}`)
-// await db.add(signedMessage);
-// await db.add('hello world 2')
+const selfSignedUser = await enrollUser('--REDACTED--')
+console.log(`Message is authentic? ${verifyMessage(selfSignedUser)}`)
+// await db.add(selfSignedUser);
 
 
 // Print out the above records.

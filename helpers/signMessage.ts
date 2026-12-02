@@ -6,7 +6,7 @@ export type SignedMessage = {
   signatureBase64: string;
 };
 
-export const signMessage = (message: string) => {
+export const signMessage = (message: string): Promise<SignedMessage> => {
   // Uses SSH keychain for now. Can be switched later for OS-dependent biometrics.
   return new Promise<SignedMessage>((resolve, reject) => {
     const client = new Client();
@@ -17,14 +17,15 @@ export const signMessage = (message: string) => {
         return reject(err || new Error('No keys found on OS SSH agent'));
       }
 
-      const key = keys.find(k => k.type === 'ed25519') || keys[0];
+      // Just use first key if multiple found
+      const key = keys.find(k => k.type === 'ed25519') || keys[0]; // Just use first key if multiple found
 
-      client.sign(key, Buffer.from(message), (signErr, signature) => {
+      client.sign(key, Buffer.from(message), (signErr: any, signature: any ) => {
         if (signErr) return reject(signErr);
 
         resolve({
           message,
-          publicKeySsh: key.toString('ssh'),
+          publicKeySsh: key.toString('ssh').split(' ').slice(0,2).join(' '),
           signatureBase64: signature.toBuffer().toString('base64')
         });
       });

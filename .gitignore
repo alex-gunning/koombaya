@@ -1,4 +1,5 @@
 node_modules/
+types/
 orbitdb/
 ipfs/
 data/
