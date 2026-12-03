@@ -1,12 +1,12 @@
 import { Client } from 'sshpk-agent';
 
 export type SignedMessage = {
-  message: string;
+  message: any;
   publicKeySsh: string;
   signatureBase64: string;
 };
 
-export const signMessage = (message: string): Promise<SignedMessage> => {
+export const signMessage = (message: any): Promise<SignedMessage> => {
   // Uses SSH keychain for now. Can be switched later for OS-dependent biometrics.
   return new Promise<SignedMessage>((resolve, reject) => {
     const client = new Client();

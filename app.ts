@@ -1,9 +1,8 @@
 import { createHelia } from 'helia'
-import { createOrbitDB } from '@orbitdb/core'
+import { createOrbitDB, EventsDatabase } from '@orbitdb/core'
 import { LevelBlockstore } from 'blockstore-level'
 import { LevelDatastore } from 'datastore-level'
 import { Libp2pOptions } from './config/libp2p';
-import { signMessage } from './helpers/signMessage';
 import { verifyMessage } from './helpers/verifyMessage';
 import { enrollUser } from './living-tree/enrollUser';
 
@@ -18,20 +17,25 @@ await ipfs.start()
 // The id must be stable across runs: it determines the identity, and therefore the DB address.
 const orbitdb = await createOrbitDB({ ipfs, id: 'koombaya', directory: `./data/orbitdb` })
 
-const db = await orbitdb.open('living-tree')
+const db = (await orbitdb.open('living-tree')) as EventsDatabase
 
 console.log('my-db address', db.address)
-
+// for await (const entry of db.iterator()) {
+//   console.log(entry)
+// }
 
 // Add some records to the db.
-const selfSignedUser = await enrollUser('--REDACTED--')
-console.log(`Message is authentic? ${verifyMessage(selfSignedUser)}`)
-// await db.add(selfSignedUser);
+const genesisUser = await enrollUser('--REDACTED--')
+const firstUser = await enrollUser('--REDACTED--')
+console.log(`Message is authentic? ${verifyMessage(genesisUser)}`)
+console.log(`Message is authentic? ${verifyMessage(firstUser)}`)
+// await db.add(genesisUser)
+// await db.add(firstUser)
+// console.log(firstUser)
+// await db.add(firstUser);
 
+// console.log(await db.all())
 
-// Print out the above records.
-const records = await db.all()
-console.log(records)
 
 // Close your db and stop OrbitDB and IPFS.
 await db.close()
