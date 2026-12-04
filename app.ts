@@ -34,7 +34,7 @@ console.log(`Message is authentic? ${verifyMessage(firstUser)}`)
 // console.log(firstUser)
 // await db.add(firstUser);
 
-// console.log(await db.all())
+console.log(await db.all())
 
 
 // Close your db and stop OrbitDB and IPFS.
