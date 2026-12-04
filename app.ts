@@ -6,6 +6,7 @@ import { Libp2pOptions } from './config/libp2p';
 import { enrollUser } from './living-tree/enroll-user';
 import { verifyMessage } from './helpers/verify-message';
 import { getPrimaryIdentity, stripSshPii } from './helpers/User';
+import { ENROL_USER } from './operations/user';
 
 console.log("running");
 
@@ -27,16 +28,16 @@ console.log('my-db address', db.address)
 
 const me = stripSshPii(await getPrimaryIdentity());
 // Add some records to the db.
-const genesisUser = await enrollUser(me); // self-enrol
-const firstUser = await enrollUser('--REDACTED--');
-console.log(`Message is authentic? ${verifyMessage(genesisUser)}`)
-console.log(`Message is authentic? ${verifyMessage(firstUser)}`)
-// await db.add(genesisUser)
-// await db.add(firstUser)
+const genesisUser = await ENROL_USER(me, me); // self-enrol
+const firstUser = await ENROL_USER(me, '--REDACTED--');
+console.log(`Message is authentic? ${verifyMessage(genesisUser.enrolee, genesisUser.parentKey)}`)
+console.log(`Message is authentic? ${verifyMessage(firstUser.enrolee, firstUser.parentKey)}`)
+await db.add(genesisUser)
+await db.add(firstUser)
 // console.log(firstUser)
 // await db.add(firstUser);
 
-console.log(await db.all())
+console.dir(await db.all(), { depth: null })
 
 
 // Close your db and stop OrbitDB and IPFS.
