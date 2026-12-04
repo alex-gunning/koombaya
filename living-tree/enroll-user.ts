@@ -1,5 +1,5 @@
-import { signMessage } from "../helpers/signMessage";
-import { getPrimaryIdentity, stripSshPii } from "../helpers/User";
+import { signMessage } from "../helpers/sign-message";
+import { getPrimaryIdentity, stripSshPii } from "../helpers/user";
 
 export type EnrolUser = {
   metadata: {

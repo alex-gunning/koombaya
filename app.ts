@@ -3,8 +3,9 @@ import { createOrbitDB, EventsDatabase } from '@orbitdb/core'
 import { LevelBlockstore } from 'blockstore-level'
 import { LevelDatastore } from 'datastore-level'
 import { Libp2pOptions } from './config/libp2p';
-import { verifyMessage } from './helpers/verifyMessage';
-import { enrollUser } from './living-tree/enrollUser';
+import { enrollUser } from './living-tree/enroll-user';
+import { verifyMessage } from './helpers/verify-message';
+import { getPrimaryIdentity, stripSshPii } from './helpers/User';
 
 console.log("running");
 
@@ -24,8 +25,9 @@ console.log('my-db address', db.address)
 //   console.log(entry)
 // }
 
+const me = stripSshPii(await getPrimaryIdentity());
 // Add some records to the db.
-const genesisUser = await enrollUser('--REDACTED--')
+const genesisUser = await enrollUser(me); // self-enrol
 const firstUser = await enrollUser('--REDACTED--')
 console.log(`Message is authentic? ${verifyMessage(genesisUser)}`)
 console.log(`Message is authentic? ${verifyMessage(firstUser)}`)
