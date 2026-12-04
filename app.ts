@@ -28,7 +28,7 @@ console.log('my-db address', db.address)
 const me = stripSshPii(await getPrimaryIdentity());
 // Add some records to the db.
 const genesisUser = await enrollUser(me); // self-enrol
-const firstUser = await enrollUser('--REDACTED--')
+const firstUser = await enrollUser('--REDACTED--');
 console.log(`Message is authentic? ${verifyMessage(genesisUser)}`)
 console.log(`Message is authentic? ${verifyMessage(firstUser)}`)
 // await db.add(genesisUser)
