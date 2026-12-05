@@ -1,23 +1,21 @@
 import { Client } from "sshpk-agent";
-import { getPrimaryIdentity, stripSshPii } from "./User";
+import { getPrimaryIdentity } from "./User";
 
 export type SignedMessage = {
-  message: any;
-  publicKeySsh: string;
+  message: string;
   signatureBase64: string;
 };
 
-export const signMessage = (message: any) => new Promise((resolve, reject) => {
+export const signMessage = (message: string) => new Promise<SignedMessage>((resolve, reject) => {
   const client = new Client();
   client.on("error", reject);
 
   getPrimaryIdentity().then((identity) => {
     client.sign(identity, Buffer.from(message), (signError: any, signature: any) => {
-      if (signError) throw signError
+      if (signError) return reject(signError);
 
       resolve({
         message,
-        publicKeySsh: stripSshPii(identity),
         signatureBase64: signature.toBuffer().toString("base64"),
       });
     })

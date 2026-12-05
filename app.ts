@@ -3,10 +3,12 @@ import { createOrbitDB, EventsDatabase } from '@orbitdb/core'
 import { LevelBlockstore } from 'blockstore-level'
 import { LevelDatastore } from 'datastore-level'
 import { Libp2pOptions } from './config/libp2p';
-import { enrollUser } from './living-tree/enroll-user';
+import { enrolUser } from './living-tree/enroll-user';
 import { verifyMessage } from './helpers/verify-message';
 import { getPrimaryIdentity, stripSshPii } from './helpers/User';
 import { ENROL_USER } from './operations/user';
+import { ENROL_USER_OPERATION } from './operations/operations';
+import { buildLivingTree, LivingTreeLookupMap, LivingTreeNode } from './living-tree/tree';
 
 console.log("running");
 
@@ -27,17 +29,17 @@ console.log('my-db address', db.address)
 // }
 
 const me = stripSshPii(await getPrimaryIdentity());
-// Add some records to the db.
 const genesisUser = await ENROL_USER(me, me); // self-enrol
 const firstUser = await ENROL_USER(me, '--REDACTED--');
 console.log(`Message is authentic? ${verifyMessage(genesisUser.enrolee, genesisUser.parentKey)}`)
 console.log(`Message is authentic? ${verifyMessage(firstUser.enrolee, firstUser.parentKey)}`)
 await db.add(genesisUser)
 await db.add(firstUser)
-// console.log(firstUser)
-// await db.add(firstUser);
 
-console.dir(await db.all(), { depth: null })
+const [livingTreeRoot, livingTreeLookupMap]: [LivingTreeNode, LivingTreeLookupMap] | undefined =
+  buildLivingTree(((await db.all()) as { value: ENROL_USER_OPERATION }[]).map(item => item.value))!
+
+
 
 
 // Close your db and stop OrbitDB and IPFS.
