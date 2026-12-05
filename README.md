@@ -1,5 +1,5 @@
 ### Koombaya
-The song sang by South Park townsfolk as they burnt down the Walmark.
+The song sang by South Park townsfolk as they burnt down the Walmart.
 
 #### A self-correcting trust system based on accountable anonymity.
 
